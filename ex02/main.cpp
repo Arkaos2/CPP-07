@@ -1,47 +1,73 @@
 #include <iostream>
+#include <string>
 #include "Array.hpp"
 
-int main()
+int	main(void)
 {
-	Array<int> numbers(5);
+	std::cout << "--- tableau vide ---" << std::endl;
+	Array<int>	empty;
 
-	numbers[0] = 10;
-	numbers[1] = 20;
-	numbers[2] = 30;
-	numbers[3] = 40;
-	numbers[4] = 50;
-	try{
-	std::cout << "Size : " << numbers.size() << std::endl;
+	std::cout << "size : " << empty.size() << std::endl;
+	try
+	{
+		std::cout << empty[0] << std::endl;
+	}
+	catch (std::exception &e)
+	{
+		std::cout << "Exception : " << e.what() << std::endl;
+	}
+
+	std::cout << "\n--- tableau de 5 int ---" << std::endl;
+	Array<int>	numbers(5);
 
 	for (unsigned int i = 0; i < numbers.size(); i++)
-		std::cout << "numbers[" << i << "] = " << numbers[i] << std::endl;
+		std::cout << numbers[i] << " ";
+	std::cout << "(init par defaut)" << std::endl;
+	for (unsigned int i = 0; i < numbers.size(); i++)
+		numbers[i] = (i + 1) * 10;
+	for (unsigned int i = 0; i < numbers.size(); i++)
+		std::cout << numbers[i] << " ";
+	std::cout << std::endl;
 
-	std::cout << "\nTest modification :" << std::endl;
-	numbers[2] = 999;
-	std::cout << "numbers[2] = " << numbers[2] << std::endl;
+	std::cout << "\n--- constructeur de copie ---" << std::endl;
+	Array<int>	copy(numbers);
 
-	std::cout << "\nTest copie :" << std::endl;
-	Array<int> copy(numbers);
+	copy[0] = 999;
+	std::cout << "numbers[0] = " << numbers[0] << std::endl;
+	std::cout << "copy[0]    = " << copy[0] << std::endl;
 
-	copy[2] = 123;
-	copy[4] = 67;
-	std::cout << "numbers[2] = " << numbers[2] << std::endl;
-	std::cout << "copy[2] = " << copy[2] << std::endl;
-	std::cout << "numbers[4] = " << numbers[4] << std::endl;
-	std::cout << "copy[6] = " << copy[6] << std::endl;
+	std::cout << "\n--- operateur = ---" << std::endl;
+	Array<int>	assign;
 
+	assign = numbers;
+	assign[1] = 777;
+	std::cout << "numbers[1] = " << numbers[1] << std::endl;
+	std::cout << "assign[1]  = " << assign[1] << std::endl;
 
+	std::cout << "\n--- hors limites ---" << std::endl;
+	try
+	{
+		std::cout << numbers[5] << std::endl;
 	}
-	catch (std::exception &e){
-		std::cout << "Exception capturée: " << e.what() << std::endl;
+	catch (std::exception &e)
+	{
+		std::cout << "Exception : " << e.what() << std::endl;
 	}
-	try{
-		std::cout << "\nTest hors limites :" << std::endl;
-		std::cout << "numbers[5] = " << numbers[4] << std::endl;
-		std::cout << "numbers[5] = " << numbers[5] << std::endl;
-	}
-	catch (std::exception &e){
-		std::cout << "Exception capturée: " << e.what() << std::endl;
-	}
-	return 0;
+
+	std::cout << "\n--- tableau const ---" << std::endl;
+	const Array<int>	constArr(numbers);
+
+	std::cout << "constArr[2] = " << constArr[2] << std::endl;
+
+	std::cout << "\n--- tableau de string ---" << std::endl;
+	Array<std::string>	words(3);
+
+	words[0] = "hello";
+	words[1] = "42";
+	words[2] = "paris";
+	for (unsigned int i = 0; i < words.size(); i++)
+		std::cout << words[i] << " ";
+	std::cout << std::endl;
+
+	return (0);
 }

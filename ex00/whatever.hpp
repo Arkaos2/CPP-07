@@ -1,10 +1,11 @@
-#pragma once
-#include <iostream>
-#include <string>
-#include <vector>
+#ifndef WHATEVER_HPP
+# define WHATEVER_HPP
+
+# include <iostream>
+# include <string>
 
 template <typename T>
-void	swap(T  &a, T &b)
+void	swap(T &a, T &b)
 {
 	T	tmp;
 
@@ -14,19 +15,19 @@ void	swap(T  &a, T &b)
 }
 
 template <typename T>
-T	min(T const &a, T const &b)
+T const	&min(T const &a, T const &b)
 {
 	if (a < b)
 		return (a);
-	else
-		return (b);
+	return (b);
 }
 
 template <typename T>
-T	max(T const &a, T const &b)
+T const	&max(T const &a, T const &b)
 {
 	if (a > b)
 		return (a);
-	else
-		return (b);
+	return (b);
 }
+
+#endif

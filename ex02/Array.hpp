@@ -1,5 +1,7 @@
-#pragma once
-#include <exception>
+#ifndef ARRAY_HPP
+# define ARRAY_HPP
+
+# include <exception>
 
 template <typename T>
 class Array
@@ -49,3 +51,5 @@ public:
 		return length;
 	}
 };
+
+#endif

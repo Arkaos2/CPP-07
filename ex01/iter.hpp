@@ -1,25 +1,27 @@
-#pragma once
-#include <iostream>
+#ifndef ITER_HPP
+# define ITER_HPP
+
+# include <iostream>
+# include <cstddef>
 
 template <typename T>
-void iter(T *array, int length, void (*f)(T &))
+void	iter(T *array, size_t const length, void (*f)(T &))
 {
-	for (int i = 0; i < length; i++)
-	{
+	for (size_t i = 0; i < length; i++)
 		f(array[i]);
-	}
 }
 
 template <typename T>
-void iter(const T *array, int length, void (*f)(const T &))
+void	iter(T const *array, size_t const length, void (*f)(T const &))
 {
-	for (int i = 0; i < length; i++)
-	{
+	for (size_t i = 0; i < length; i++)
 		f(array[i]);
-	}
 }
+
 template <typename T>
-void printer(T &n)
+void	printer(T &elem)
 {
-	std::cout << n << " ";
+	std::cout << elem << " ";
 }
+
+#endif
